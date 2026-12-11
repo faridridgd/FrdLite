@@ -2,13 +2,13 @@
 
 **Lightweight. Open. Simple.**
 
-<p align="center">
-  <img src="docs/images/screenshot.png" alt="Tetingkap utama FrdLite" width="700">
-</p>
-
 FrdLite is a small, free and open-source desktop web browser for Windows 10/11 (x64),
 written in Rust with a native Win32 window. Web content is rendered by the Microsoft
 Edge WebView2 Runtime (Chromium).
+
+<p align="center">
+  <img src="docs/images/screenshot.png" alt="Tetingkap utama FrdLite" width="700">
+</p>
 
 > **Status: v0.1.0 MVP scaffold.** The portable core has unit tests that pass on Linux.
 > The Windows layer (`src/app.rs`, `src/window.rs`, `src/dialogs.rs`) was written against the
