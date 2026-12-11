@@ -54,7 +54,7 @@ Everything else in the specification (history, permissions UI, tracker blocking,
   <img src="docs/images/memory_used.png" alt="Memory Used" width="700">
 </p>
 
-## Settings Features
+## Browser Features
 
 <p align="center">
   <img src="docs/images/right_click.png" alt="Right Click" width="700">
