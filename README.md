@@ -57,6 +57,26 @@ Everything else in the specification (history, permissions UI, tracker blocking,
 ## Settings Features
 
 <p align="center">
+  <img src="docs/images/right_click.png" alt="Right Click" width="700">
+</p>
+
+<p align="center">
+  <img src="docs/images/downloads.png" alt="Downloads" width="700">
+</p>
+
+<p align="center">
+  <img src="docs/images/extensions.png" alt="Extensions" width="700">
+</p>
+
+<p align="center">
+  <img src="docs/images/history.png" alt="History" width="700">
+</p>
+
+<p align="center">
+  <img src="docs/images/devtools.png" alt="DevTools" width="700">
+</p>
+
+<p align="center">
   <img src="docs/images/features_1.png" alt="Features 1" width="700">
 </p>
 
@@ -67,6 +87,8 @@ Everything else in the specification (history, permissions UI, tracker blocking,
 <p align="center">
   <img src="docs/images/features_3.png" alt="Features 3" width="700">
 </p>
+
+
 
 ## Installation
 
