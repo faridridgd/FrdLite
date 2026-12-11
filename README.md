@@ -7,7 +7,7 @@ written in Rust with a native Win32 window. Web content is rendered by the Micro
 Edge WebView2 Runtime (Chromium).
 
 <p align="center">
-  <img src="docs/images/screenshot.png" alt="Tetingkap utama FrdLite" width="700">
+  <img src="docs/images/screenshot.png" alt="Preview FrdLite" width="700">
 </p>
 
 > **Status: v0.1.0 MVP scaffold.** The portable core has unit tests that pass on Linux.
@@ -44,11 +44,11 @@ Everything else in the specification (history, permissions UI, tracker blocking,
 
 ## Preview 21 Tabs Open
 
-![21 Tabs on FrdLite](docs/images/21_tabs.png)
+<img src="docs/images/21_tabs.png" alt="21 Tabs" width="700">
 
 ## Memory Used
 
-![Memory Used on FrdLite](docs/images/memory_used.png)
+<img src="docs/images/memory_used.png" alt="Memory Used" width="700">
 
 ## Installation
 
