@@ -42,9 +42,13 @@ Everything else in the specification (history, permissions UI, tracker blocking,
 - Microsoft Edge WebView2 Runtime (Evergreen). FrdLite detects if it is missing and offers
   to open Microsoft's official download page.
 
-## Proof-of-Concept 21 Tabs Open
+## Preview 21 Tabs Open
 
 ![21 Tabs on FrdLite](docs/images/21_tabs.png)
+
+## Memory Used
+
+![Memory Used on FrdLite](docs/images/memory_used.png)
 
 ## Installation
 
