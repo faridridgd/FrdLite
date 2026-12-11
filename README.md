@@ -54,6 +54,20 @@ Everything else in the specification (history, permissions UI, tracker blocking,
   <img src="docs/images/memory_used.png" alt="Memory Used" width="700">
 </p>
 
+## Settings Features
+
+<p align="center">
+  <img src="docs/images/features_1.png" alt="Features 1" width="700">
+</p>
+
+<p align="center">
+  <img src="docs/images/features_2.png" alt="Features 2" width="700">
+</p>
+
+<p align="center">
+  <img src="docs/images/features_3.png" alt="Features 3" width="700">
+</p>
+
 ## Installation
 
 Portable ZIP from GitHub Releases (when published): unzip and run `FrdLite.exe`. No installer.
