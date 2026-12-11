@@ -9,7 +9,7 @@ Edge WebView2 Runtime (Chromium).
 > **Status: v0.1.0 MVP scaffold.** The portable core has unit tests that pass on Linux.
 > The Windows layer (`src/app.rs`, `src/window.rs`, `src/dialogs.rs`) was written against the
 > `windows` 0.62 and `webview2-com` 0.39 sources but **has not yet been compiled or run
-> on Windows**. The first CI run on `FrdLite-v1.0.1-release` is the first real build; expect
+> on Windows**. The first CI run on `FrdLite-v0.1.0-release` is the first real build; expect
 > compile fixes and bugs. There are no benchmarks or download numbers yet.
 
 ## Features
