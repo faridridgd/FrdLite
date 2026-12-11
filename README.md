@@ -36,10 +36,6 @@ Edge WebView2 Runtime (Chromium).
 Everything else in the specification (history, permissions UI, tracker blocking, ...) is on the
 [roadmap](docs/ROADMAP.md) and not implemented yet.
 
-## Screenshots
-
-![Screenshot FrdLite](docs/images/screenshot.png)
-
 ## System requirements
 
 - Windows 10 or 11, 64-bit
