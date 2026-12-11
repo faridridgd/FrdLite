@@ -10,7 +10,7 @@ Edge WebView2 Runtime (Chromium).
 > The Windows layer (`src/app.rs`, `src/window.rs`, `src/dialogs.rs`) was written against the
 > `windows` 0.62 and `webview2-com` 0.39 sources but **has not yet been compiled or run
 > on Windows**. The first CI run on `windows-latest` is the first real build; expect
-> compile fixes and bugs. There are no screenshots, benchmarks or download numbers yet.
+> compile fixes and bugs. There are no benchmarks or download numbers yet.
 
 ## Features
 
