@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<title>{{TITLE}}</title>
+<style>
+{{BASE_CSS}}
+</style>
+</head>
+<body>
+<main>
+<h1 id="h"></h1>
+<p id="intro"></p>
+<p id="guide"></p>
+<p id="priv"></p>
+<div class="row"><button id="add" class="primary"></button></div>
+<div id="err" class="err" role="alert"></div>
+<div id="list"></div>
+</main>
+<script>
+(function(){
+"use strict";
+var S={{STRINGS_JSON}};
+var wv=window.chrome&&window.chrome.webview;
+function send(o){if(wv)wv.postMessage(o);}
+function t(k){return S[k]||k;}
+function $(i){return document.getElementById(i);}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function clear(n){while(n.firstChild)n.removeChild(n.firstChild);}
+function btn(label,cls,fn){var b=el("button",cls,label);b.addEventListener("click",fn);return b;}
+function render(items){
+ var box=$("list");clear(box);
+ if(!items.length){box.appendChild(el("div","empty",t("extensions.empty")));return;}
+ items.forEach(function(x){
+  var c=el("div","card");
+  var r=el("div","row");
+  var n=el("div","name grow",x.name||x.id);n.title=x.id;r.appendChild(n);
+  r.appendChild(el("span","muted",x.enabled?t("extensions.on"):t("extensions.off")));
+  r.appendChild(btn(x.enabled?t("extensions.disable"):t("extensions.enable"),"",function(){send({cmd:"ext_enable",id:x.id,enabled:!x.enabled});}));
+  r.appendChild(btn(t("extensions.remove"),"danger",function(){if(window.confirm(t("extensions.confirm_remove")))send({cmd:"ext_remove",id:x.id});}));
+  c.appendChild(r);c.appendChild(el("div","muted",x.id));box.appendChild(c);
+ });
+}
+$("h").textContent=t("extensions.title");$("intro").textContent=t("extensions.intro");$("guide").textContent=t("extensions.guide");$("priv").textContent=t("extensions.private_note");
+$("add").textContent=t("extensions.add");
+$("add").addEventListener("click",function(){send({cmd:"ext_add"});});
+if(wv){wv.addEventListener("message",function(e){var m=e.data;if(m&&m.type==="extensions"){$("err").textContent=m.error?t(m.error):"";render(m.items||[]);}});}
+render([]);send({cmd:"ext_list"});
+})();
+</script>
+</body>
+</html>

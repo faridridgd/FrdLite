@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<title>{{TITLE}}</title>
+<style>
+:root{--primary:#10B981;--secondary:#065F46;--accent:#34D399;--bg:#F8FAFC;--fg:#0F1F18;--muted:#5B6B63;--field:#fff;--border:#D5DEE3;--hover:rgba(16,185,129,.12)}
+@media (prefers-color-scheme:dark){:root{--bg:#101713;--fg:#E6F2EC;--muted:#8FA399;--field:#18221C;--border:#27362D;--hover:rgba(52,211,153,.14)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px "Segoe UI Variable","Segoe UI",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 20px 48px}
+h1{font-size:24px;margin:0 0 16px;font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+input[type=text]{height:34px;border-radius:17px;border:1px solid var(--border);background:var(--field);color:var(--fg);padding:0 14px;font:inherit;outline:none;min-width:0}
+input[type=text]:focus{border-color:var(--primary);box-shadow:0 0 0 2px var(--hover)}
+#q{flex:1;min-width:180px}
+button{height:34px;padding:0 14px;border-radius:17px;border:1px solid var(--border);background:var(--field);color:var(--fg);font:inherit;cursor:pointer}
+button:hover{background:var(--hover)}
+button.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+button.small{height:26px;padding:0 10px;border-radius:13px;font-size:12px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.folder{margin:14px 0 4px;display:flex;align-items:center;gap:8px;font-weight:600;color:var(--secondary)}
+@media (prefers-color-scheme:dark){.folder{color:var(--accent)}}
+.folder .name{flex:1}
+.children{margin-left:18px;border-left:2px solid var(--border);padding-left:10px}
+.row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px}
+.row:hover{background:var(--hover)}
+.row .main{flex:1;min-width:0}
+.row a{color:var(--fg);text-decoration:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.row a:hover{text-decoration:underline}
+.row .url{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{color:var(--muted);padding:24px 0}
+select{height:26px;border-radius:13px;border:1px solid var(--border);background:var(--field);color:var(--fg);max-width:140px}
+</style>
+</head>
+<body>
+<main>
+<h1 id="h"></h1>
+<div class="bar">
+ <input id="q" type="text" autocomplete="off">
+ <button id="imp"></button><button id="exp"></button>
+</div>
+<form class="bar" id="nf"><input id="nn" type="text" autocomplete="off" maxlength="200"><button class="primary" type="submit" id="nb"></button></form>
+<div id="list"></div>
+</main>
+<script>
+(function(){
+"use strict";
+var S={{STRINGS_JSON}};
+var wv=window.chrome&&window.chrome.webview;
+function send(o){if(wv)wv.postMessage(o);}
+function t(k){return S[k]||k;}
+function $(i){return document.getElementById(i);}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+var data={folders:[],bookmarks:[]},editing=null;
+
+$("h").textContent=t("bookmarks.title");
+$("q").placeholder=t("bookmarks.search");
+$("imp").textContent=t("bookmarks.import");
+$("exp").textContent=t("bookmarks.export");
+$("nn").placeholder=t("bookmarks.folder_name");
+$("nb").textContent=t("bookmarks.new_folder");
+$("imp").addEventListener("click",function(){send({cmd:"bm_import"});});
+$("exp").addEventListener("click",function(){send({cmd:"bm_export"});});
+$("q").addEventListener("input",render);
+$("nf").addEventListener("submit",function(e){e.preventDefault();var n=$("nn").value.trim();if(n){send({cmd:"bm_add_folder",name:n,parent:null});$("nn").value="";}});
+
+function folderOptions(sel,current){
+ var o=el("option",null,t("bookmarks.no_folder"));o.value="";sel.appendChild(o);
+ data.folders.forEach(function(f){var x=el("option",null,f.name);x.value=String(f.id);sel.appendChild(x);});
+ sel.value=current===null||current===undefined?"":String(current);
+}
+function rowFor(b){
+ var r=el("div","row");var m=el("div","main");
+ if(editing===b.id){
+  var ti=el("input");ti.type="text";ti.value=b.title;ti.maxLength=500;
+  var sel=el("select");folderOptions(sel,b.folderId);
+  var save=el("button","small",t("bookmarks.save"));
+  function commit(){send({cmd:"bm_update",id:b.id,title:ti.value,folder:sel.value===""?null:Number(sel.value)});editing=null;}
+  save.addEventListener("click",commit);
+  ti.addEventListener("keydown",function(e){if(e.key==="Enter")commit();else if(e.key==="Escape"){editing=null;render();}});
+  m.appendChild(ti);r.appendChild(m);r.appendChild(sel);r.appendChild(save);
+  setTimeout(function(){ti.focus();},0);
+ }else{
+  var a=el("a",null,b.title);a.tabIndex=0;a.title=b.url;
+  a.addEventListener("click",function(){send({cmd:"bm_open",id:b.id});});
+  a.addEventListener("keydown",function(e){if(e.key==="Enter")send({cmd:"bm_open",id:b.id});});
+  m.appendChild(a);m.appendChild(el("div","url",b.url));r.appendChild(m);
+  var ed=el("button","small",t("bookmarks.edit"));ed.addEventListener("click",function(){editing=b.id;render();});
+  var del=el("button","small",t("bookmarks.delete"));del.addEventListener("click",function(){send({cmd:"bm_delete",id:b.id});});
+  r.appendChild(ed);r.appendChild(del);
+ }
+ return r;
+}
+function level(parent,box,list){
+ data.folders.filter(function(f){return (f.parentId===undefined?null:f.parentId)===parent;}).forEach(function(f){
+  var h=el("div","folder");h.appendChild(el("span","name",f.name));
+  var ren=el("button","small",t("bookmarks.rename"));
+  ren.addEventListener("click",function(){var n=window.prompt(t("bookmarks.folder_name"),f.name);if(n&&n.trim())send({cmd:"bm_rename_folder",id:f.id,name:n});});
+  var del=el("button","small",t("bookmarks.delete"));
+  del.addEventListener("click",function(){if(window.confirm(t("bookmarks.confirm_folder")))send({cmd:"bm_delete_folder",id:f.id});});
+  h.appendChild(ren);h.appendChild(del);box.appendChild(h);
+  var c=el("div","children");box.appendChild(c);level(f.id,c,list);
+ });
+ list.filter(function(b){return (b.folderId===undefined?null:b.folderId)===parent;}).forEach(function(b){box.appendChild(rowFor(b));});
+}
+function render(){
+ var box=$("list");while(box.firstChild)box.removeChild(box.firstChild);
+ var q=$("q").value.trim().toLowerCase();
+ if(q){
+  var hits=data.bookmarks.filter(function(b){return b.title.toLowerCase().indexOf(q)>=0||b.url.toLowerCase().indexOf(q)>=0;});
+  hits.forEach(function(b){box.appendChild(rowFor(b));});
+  if(!hits.length)box.appendChild(el("div","empty",t("bookmarks.empty")));
+  return;
+ }
+ if(!data.bookmarks.length&&!data.folders.length){box.appendChild(el("div","empty",t("bookmarks.empty")));return;}
+ level(null,box,data.bookmarks);
+}
+if(wv){wv.addEventListener("message",function(e){var m=e.data;if(m&&m.type==="data"){data={folders:m.folders||[],bookmarks:m.bookmarks||[]};render();}});}
+send({cmd:"bm_list"});
+})();
+</script>
+</body>
+</html>

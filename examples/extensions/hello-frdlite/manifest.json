@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Hello FrdLite",
+  "version": "1.0.0",
+  "description": "Sample FrdLite extension: shows a small badge on example.com pages.",
+  "content_scripts": [
+    {
+      "matches": ["https://example.com/*", "https://www.example.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

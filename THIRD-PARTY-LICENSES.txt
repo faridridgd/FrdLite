@@ -1,0 +1,102 @@
+THIRD-PARTY LICENSES
+====================
+
+FrdLite's own source code is licensed under the MIT License (see LICENSE).
+Copyright (c) 2026 Farid Rid.
+
+Rust crate dependencies (resolved for x86_64-pc-windows-msvc from Cargo.lock
+at the time of writing). Each crate remains under its own license; the license
+expression below is taken from the crate's Cargo.toml metadata. Before each
+release, regenerate this list and include the full license texts (for example
+with `cargo about`) so required copyright notices are preserved.
+
+Name | Version | License | Repository
+-----|---------|---------|-----------
+bitflags | 2.13.2 | MIT OR Apache-2.0 | https://github.com/bitflags/bitflags
+cc | 1.13.0 | MIT OR Apache-2.0 | https://github.com/rust-lang/cc-rs
+displaydoc | 0.2.7 | MIT OR Apache-2.0 | https://github.com/yaahc/displaydoc
+fallible-iterator | 0.3.0 | MIT/Apache-2.0 | https://github.com/sfackler/rust-fallible-iterator
+fallible-streaming-iterator | 0.1.9 | MIT/Apache-2.0 | https://github.com/sfackler/fallible-streaming-iterator
+find-msvc-tools | 0.1.17 | MIT OR Apache-2.0 | https://github.com/rust-lang/cc-rs
+foldhash | 0.2.0 | Zlib | https://github.com/orlp/foldhash
+form_urlencoded | 1.2.3 | MIT OR Apache-2.0 | https://github.com/servo/rust-url
+hashbrown | 0.17.2 | MIT OR Apache-2.0 | https://github.com/rust-lang/hashbrown
+hashlink | 0.12.3 | MIT OR Apache-2.0 | https://github.com/djc/hashlink
+icu_collections | 2.4.0 | Unicode-3.0 | https://github.com/unicode-org/icu4x
+icu_locale_core | 2.4.0 | Unicode-3.0 | https://github.com/unicode-org/icu4x
+icu_normalizer | 2.4.0 | Unicode-3.0 | https://github.com/unicode-org/icu4x
+icu_normalizer_data | 2.4.0 | Unicode-3.0 | https://github.com/unicode-org/icu4x
+icu_properties | 2.4.0 | Unicode-3.0 | https://github.com/unicode-org/icu4x
+icu_properties_data | 2.4.0 | Unicode-3.0 | https://github.com/unicode-org/icu4x
+icu_provider | 2.4.0 | Unicode-3.0 | https://github.com/unicode-org/icu4x
+idna | 1.1.0 | MIT OR Apache-2.0 | https://github.com/servo/rust-url/
+idna_adapter | 1.2.2 | Apache-2.0 OR MIT | https://github.com/hsivonen/idna_adapter
+itoa | 1.0.19 | MIT OR Apache-2.0 | https://github.com/dtolnay/itoa
+libsqlite3-sys | 0.41.0 | MIT | https://github.com/rusqlite/rusqlite
+litemap | 0.8.3 | Unicode-3.0 | https://github.com/unicode-org/icu4x
+memchr | 2.8.4 | Unlicense OR MIT | https://github.com/BurntSushi/memchr
+percent-encoding | 2.3.2 | MIT OR Apache-2.0 | https://github.com/servo/rust-url/
+pkg-config | 0.3.34 | MIT OR Apache-2.0 | https://github.com/rust-lang/pkg-config-rs
+potential_utf | 0.1.6 | Unicode-3.0 | https://github.com/unicode-org/icu4x
+proc-macro2 | 1.0.107 | MIT OR Apache-2.0 | https://github.com/dtolnay/proc-macro2
+quote | 1.0.47 | MIT OR Apache-2.0 | https://github.com/dtolnay/quote
+rusqlite | 0.44.0 | MIT | https://github.com/rusqlite/rusqlite
+serde | 1.0.230 | MIT OR Apache-2.0 | https://github.com/serde-rs/serde
+serde_core | 1.0.230 | MIT OR Apache-2.0 | https://github.com/serde-rs/serde
+serde_derive | 1.0.230 | MIT OR Apache-2.0 | https://github.com/serde-rs/serde
+serde_json | 1.0.157 | MIT OR Apache-2.0 | https://github.com/serde-rs/json
+shlex | 2.0.1 | MIT OR Apache-2.0 | https://github.com/comex/rust-shlex
+smallvec | 1.16.6 | MIT OR Apache-2.0 | https://github.com/smallvec/smallvec
+stable_deref_trait | 1.2.1 | MIT OR Apache-2.0 | https://github.com/storyyeller/stable_deref_trait
+syn | 2.0.119 | MIT OR Apache-2.0 | https://github.com/dtolnay/syn
+syn | 3.0.10 | MIT OR Apache-2.0 | https://github.com/dtolnay/syn
+synstructure | 0.14.0 | MIT | https://github.com/mystor/synstructure
+thiserror | 2.0.21 | MIT OR Apache-2.0 | https://github.com/dtolnay/thiserror
+thiserror-impl | 2.0.21 | MIT OR Apache-2.0 | https://github.com/dtolnay/thiserror
+tinystr | 0.8.5 | Unicode-3.0 | https://github.com/unicode-org/icu4x
+unicode-ident | 1.0.27 | (MIT OR Apache-2.0) AND Unicode-3.0 | https://github.com/dtolnay/unicode-ident
+url | 2.5.9 | MIT OR Apache-2.0 | https://github.com/servo/rust-url
+utf8_iter | 1.1.0 | Apache-2.0 OR MIT | https://github.com/hsivonen/utf8_iter
+utf_types | 1.0.0 | Apache-2.0 OR MIT | https://github.com/hsivonen/utf_types
+vcpkg | 0.2.15 | MIT/Apache-2.0 | https://github.com/mcgoo/vcpkg-rs
+webview2-com | 0.39.1 | MIT | https://github.com/wravery/webview2-rs
+webview2-com-macros | 0.8.1 | MIT | https://github.com/wravery/webview2-rs
+webview2-com-sys | 0.39.1 | MIT | https://github.com/wravery/webview2-rs
+windows | 0.62.2 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs
+windows-collections | 0.3.2 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs
+windows-core | 0.62.2 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs
+windows-future | 0.3.2 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs
+windows-implement | 0.60.2 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs
+windows-interface | 0.59.3 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs
+windows-link | 0.2.1 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs
+windows-numerics | 0.3.1 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs
+windows-result | 0.4.1 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs
+windows-strings | 0.5.1 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs
+windows-threading | 0.2.1 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs
+writeable | 0.6.4 | Unicode-3.0 | https://github.com/unicode-org/icu4x
+yoke | 0.8.4 | Unicode-3.0 | https://github.com/unicode-org/icu4x
+yoke-derive | 0.8.4 | Unicode-3.0 | https://github.com/unicode-org/icu4x
+zerofrom | 0.1.8 | Unicode-3.0 | https://github.com/unicode-org/icu4x
+zerofrom-derive | 0.1.8 | Unicode-3.0 | https://github.com/unicode-org/icu4x
+zerotrie | 0.2.5 | Unicode-3.0 | https://github.com/unicode-org/icu4x
+zerovec | 0.11.9 | Unicode-3.0 | https://github.com/unicode-org/icu4x
+zerovec-derive | 0.11.7 | Unicode-3.0 | https://github.com/unicode-org/icu4x
+zmij | 1.0.23 | MIT | https://github.com/dtolnay/zmij
+
+SQLite
+------
+libsqlite3-sys (via rusqlite, "bundled" feature) compiles the SQLite amalgamation
+into FrdLite. SQLite is in the public domain (https://www.sqlite.org/copyright.html).
+
+Microsoft Edge WebView2
+-----------------------
+FrdLite renders web content with the Microsoft Edge WebView2 Runtime, which is
+a separate Microsoft product with its own license terms and privacy practices.
+It is NOT part of FrdLite, is NOT open source, and is NOT bundled in FrdLite
+releases. Users install it separately (see README.md).
+
+The `webview2-com-sys` crate statically links Microsoft's WebView2 loader
+library (WebView2LoaderStatic.lib) from the Microsoft.Web.WebView2 SDK. That
+library is distributed by Microsoft under the SDK's own license terms
+(https://www.nuget.org/packages/Microsoft.Web.WebView2). MAINTAINER TODO:
+confirm the exact license text and add it here before the first release.

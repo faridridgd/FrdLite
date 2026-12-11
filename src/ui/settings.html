@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<title>{{TITLE}}</title>
+<style>
+{{BASE_CSS}}
+</style>
+</head>
+<body>
+<main>
+<h1 id="h"></h1>
+<section><h2 id="h-gen"></h2>
+ <div class="row"><label for="lang" id="l-lang"></label><select id="lang"><option value="en-US">English</option><option value="ms-MY">Bahasa Melayu</option><option value="hi-IN">हिन्दी</option><option value="zh-CN">简体中文</option></select></div>
+ <p id="lang-note"></p>
+</section>
+<section><h2 id="h-app"></h2>
+ <div class="row"><label for="theme" id="l-theme"></label><select id="theme"><option value="system"></option><option value="light"></option><option value="dark"></option></select></div>
+</section>
+<section><h2 id="h-start"></h2>
+ <div class="row"><label for="startup" id="l-startup"></label><select id="startup"><option value="newtab"></option><option value="restore"></option></select></div>
+</section>
+<section><h2 id="h-search"></h2>
+ <div class="row"><label for="engine" id="l-engine"></label><select id="engine"></select></div>
+ <div class="row" id="custom-row"><label for="custom" id="l-custom"></label><input id="custom" type="text" class="grow" autocomplete="off" spellcheck="false" placeholder="https://example.org/search?q=%s"><button id="custom-ok" class="primary"></button></div>
+</section>
+<section><h2 id="h-dl"></h2>
+ <div class="row"><label><input id="ask" type="checkbox"> <span id="l-ask"></span></label></div>
+ <div class="row"><label id="l-dir"></label><span id="dir" class="grow muted"></span><button id="dir-pick"></button><button id="dir-reset"></button></div>
+</section>
+<section><h2 id="h-data"></h2>
+ <div class="row"><label for="track" id="l-track"></label><select id="track"><option value="off"></option><option value="basic"></option><option value="balanced"></option><option value="strict"></option></select></div>
+ <div class="row"><button id="b-hist"></button><button id="b-priv"></button></div>
+</section>
+<section><h2 id="h-dev"></h2>
+ <div class="row"><label><input id="dev" type="checkbox"> <span id="l-dev"></span></label></div>
+</section>
+<section><h2 id="h-win"></h2>
+ <div class="row"><button id="w-new"></button><button id="w-priv"></button></div>
+ <p id="priv-note"></p>
+</section>
+<section><h2 id="h-sc"></h2><table id="sc"></table></section>
+<p id="status" role="status"></p>
+</main>
+<script>
+(function(){
+"use strict";
+var S={{STRINGS_JSON}};
+var wv=window.chrome&&window.chrome.webview;
+function send(o){if(wv)wv.postMessage(o);}
+function t(k){return S[k]||k;}
+function $(i){return document.getElementById(i);}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function clear(n){while(n.firstChild)n.removeChild(n.firstChild);}
+var cur=null,pending=false;
+var KEYS=[["shortcut.new_tab","Ctrl+T"],["shortcut.new_window","Ctrl+N"],["shortcut.private_window","Ctrl+Shift+N"],["shortcut.close_tab","Ctrl+W"],["shortcut.reopen_tab","Ctrl+Shift+T"],["shortcut.address","Ctrl+L"],["shortcut.bookmark_page","Ctrl+D"],["shortcut.bookmarks","Ctrl+Shift+O"],["shortcut.downloads","Ctrl+J"],["shortcut.devtools","F12 / Ctrl+Shift+I"],["shortcut.history","Ctrl+H"],["shortcut.privacy","Ctrl+Shift+Delete"],["shortcut.find","Ctrl+F"],["shortcut.zoom","Ctrl+ + / Ctrl+ - / Ctrl+0"],["shortcut.fullscreen","F11"]];
+var ENGINES=[["startpage","Startpage"],["google","Google"],["duckduckgo","DuckDuckGo"],["brave","Brave Search"],["bing","Bing"],["yahoo","Yahoo"],["ecosia","Ecosia"],["custom",null]];
+function set(k,v){pending=true;send({cmd:"settings_set",key:k,value:String(v)});}
+function init(){
+ $("h").textContent=t("settings.title");$("h-gen").textContent=t("settings.general");$("l-lang").textContent=t("settings.language");$("lang-note").textContent=t("settings.language_note");
+ $("h-app").textContent=t("settings.appearance");$("l-theme").textContent=t("settings.theme");
+ var th=$("theme").options;th[0].textContent=t("settings.theme_system");th[1].textContent=t("settings.theme_light");th[2].textContent=t("settings.theme_dark");
+ $("h-start").textContent=t("settings.startup");$("l-startup").textContent=t("settings.startup");
+ var so=$("startup").options;so[0].textContent=t("startup.newtab");so[1].textContent=t("startup.restore");
+ $("h-data").textContent=t("settings.data");$("l-track").textContent=t("settings.tracking");
+ var to=$("track").options;to[0].textContent=t("tracking.off");to[1].textContent=t("tracking.basic");to[2].textContent=t("tracking.balanced");to[3].textContent=t("tracking.strict");
+ $("b-hist").textContent=t("settings.history");$("b-priv").textContent=t("settings.privacy");
+ $("h-search").textContent=t("settings.search");$("l-engine").textContent=t("settings.search_engine");$("l-custom").textContent=t("settings.custom_template");$("custom-ok").textContent=t("settings.apply");
+ ENGINES.forEach(function(e){var o=el("option",null,e[1]||t("settings.engine_custom"));o.value=e[0];$("engine").appendChild(o);});
+ $("h-dl").textContent=t("settings.downloads");$("l-ask").textContent=t("settings.ask_location");$("l-dir").textContent=t("settings.download_dir");$("dir-pick").textContent=t("settings.choose");$("dir-reset").textContent=t("settings.reset");
+ $("h-dev").textContent=t("settings.developer");$("l-dev").textContent=t("settings.dev_tools");
+ $("h-win").textContent=t("settings.windows");$("w-new").textContent=t("settings.new_window");$("w-priv").textContent=t("settings.private_window");$("priv-note").textContent=t("settings.private_note");
+ $("h-sc").textContent=t("settings.shortcuts");
+ KEYS.forEach(function(k){var tr=el("tr");tr.appendChild(el("td",null,t(k[0])));var td=el("td");td.appendChild(el("kbd",null,k[1]));tr.appendChild(td);$("sc").appendChild(tr);});
+ $("startup").addEventListener("change",function(){set("startup",$("startup").value);});
+ $("track").addEventListener("change",function(){set("trackingPrevention",$("track").value);});
+ $("b-hist").addEventListener("click",function(){send({cmd:"settings_open_history"});});
+ $("b-priv").addEventListener("click",function(){send({cmd:"settings_open_privacy"});});
+ $("lang").addEventListener("change",function(){set("language",$("lang").value);});
+ $("theme").addEventListener("change",function(){set("theme",$("theme").value);});
+ $("engine").addEventListener("change",function(){
+  if($("engine").value==="custom"&&!(cur&&cur.customSearch)){$("custom").focus();return;}
+  set("searchEngine",$("engine").value);});
+ $("custom-ok").addEventListener("click",function(){
+  var v=$("custom").value;pending=true;send({cmd:"settings_set",key:"customSearch",value:v});
+  if(v.trim()){send({cmd:"settings_set",key:"searchEngine",value:"custom"});}});
+ $("ask").addEventListener("change",function(){set("askDownloadLocation",$("ask").checked);});
+ $("dev").addEventListener("change",function(){set("developerTools",$("dev").checked);});
+ $("dir-pick").addEventListener("click",function(){send({cmd:"settings_choose_download_dir"});});
+ $("dir-reset").addEventListener("click",function(){set("downloadDir","");});
+ $("w-new").addEventListener("click",function(){send({cmd:"settings_new_window"});});
+ $("w-priv").addEventListener("click",function(){send({cmd:"settings_private_window"});});
+}
+function show(s){
+ cur=s;$("startup").value=s.startup;$("track").value=s.trackingPrevention;$("lang").value=s.language;$("theme").value=s.theme;$("engine").value=s.searchEngine;
+ $("custom").value=s.customSearch||"";$("ask").checked=!!s.askDownloadLocation;$("dev").checked=!!s.developerTools;
+ $("dir").textContent=s.downloadDir||t("settings.download_dir_default");
+ $("dir-reset").disabled=!s.downloadDir;
+ $("status").textContent=pending?t("settings.saved"):"";pending=false;
+}
+init();
+if(wv){wv.addEventListener("message",function(e){var m=e.data;if(m&&m.type==="settings"&&m.settings)show(m.settings);});}
+send({cmd:"settings_get"});
+})();
+</script>
+</body>
+</html>

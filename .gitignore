@@ -1,0 +1,14 @@
+/target/
+**/*.rs.bk
+*.pdb
+# Never commit user data, cookies, history, cache or browser profiles.
+/Data/
+/Profile/
+*.sqlite
+*.sqlite-journal
+*.db
+EBWebView/
+.env
+*.pfx
+*.p12
+dist/
