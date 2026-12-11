@@ -44,11 +44,15 @@ Everything else in the specification (history, permissions UI, tracker blocking,
 
 ## Preview 21 Tabs Open
 
-<img src="docs/images/21_tabs.png" alt="21 Tabs" width="700">
+<p align="center">
+  <img src="docs/images/21_tabs.png" alt="21 Tabs" width="700">
+</p>
 
 ## Memory Used
 
-<img src="docs/images/memory_used.png" alt="Memory Used" width="700">
+<p align="center">
+  <img src="docs/images/memory_used.png" alt="Memory Used" width="700">
+</p>
 
 ## Installation
 
